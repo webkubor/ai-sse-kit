@@ -1,16 +1,21 @@
-<p align="right"><a href="./README.en.md">English</a> | 中文</p>
+<h1 align="center">ai-sse-kit</h1>
 
-<h1 align="center">🔌 ai-sse-kit</h1>
+<p align="center"><strong>简体中文</strong> / <a href="README.en.md">English</a></p>
 
+<p align="center">给「后端在自己手里」的项目做 AI 流式接收：SSE 分帧、协议适配、消息不可变 patch、取消生命周期，框架无关，React / Vue 各一个薄绑定。</p>
 
 <p align="center">
-  <a href="https://github.com/webkubor/ai-sse-kit/releases"><img src="https://img.shields.io/github/v/release/webkubor/ai-sse-kit?style=for-the-badge&color=coral" alt="版本"></a>
-  <a href="https://github.com/webkubor/ai-sse-kit/releases/latest"><img src="https://img.shields.io/github/downloads/webkubor/ai-sse-kit/total?style=for-the-badge&color=orange" alt="下载"></a>
-  <a href="https://github.com/webkubor/ai-sse-kit/blob/main/LICENSE"><img src="https://img.shields.io/github/license/webkubor/ai-sse-kit?style=for-the-badge&color=gold" alt="License"></a>
-  <a href="https://github.com/webkubor/ai-sse-kit/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/webkubor/ai-sse-kit/ci.yml?style=for-the-badge&color=4c9a6b" alt="CI"></a>
-  <a href="https://www.npmjs.com/package/ai-sse-kit"><img src="https://img.shields.io/npm/v/ai-sse-kit?style=for-the-badge&color=cb3837" alt="npm"></a>
-  <a href="https://www.npmjs.com/package/ai-sse-kit"><img src="https://img.shields.io/npm/dm/ai-sse-kit?style=for-the-badge&color=cb3837" alt="npm 下载"></a>
+  <a href="https://www.npmjs.com/package/ai-sse-kit"><img alt="npm 版本" src="https://img.shields.io/npm/v/ai-sse-kit?style=flat"></a>
+  <a href="https://www.npmjs.com/package/ai-sse-kit"><img alt="npm 下载量" src="https://img.shields.io/npm/dm/ai-sse-kit?style=flat"></a>
+  <a href="https://github.com/webkubor/ai-sse-kit/actions/workflows/ci.yml?query=branch%3Amain"><img alt="main 分支 CI 状态" src="https://img.shields.io/github/actions/workflow/status/webkubor/ai-sse-kit/ci.yml?branch=main&style=flat&label=CI"></a>
+  <a href="LICENSE"><img alt="许可证" src="https://img.shields.io/github/license/webkubor/ai-sse-kit?style=flat"></a>
 </p>
+
+<p align="center">
+  <strong><a href="#安装">安装</a></strong> · <a href="#快速上手">快速上手</a> · <a href="LICENSE">MIT 许可证</a>
+</p>
+
+## 它做什么
 
 **给「后端在自己手里」的项目做 AI 流式接收。** SSE 分帧、协议适配、消息不可变 patch、
 取消生命周期——四件事，框架无关，React / Vue 各一个薄绑定。
@@ -23,10 +28,6 @@
 > 协议**转换** ≠ provider 抽象：这里不做「统一成一种接口去屏蔽各家」、不选模型、不管路由，
 > 只在两种协议的 JSON 结构之间做**确定性的字段映射**，且映射不到的地方会显式报出来
 > （`KNOWN_LOSSY`），不会悄悄丢字段。
-
-```bash
-npm install ai-sse-kit
-```
 
 ## 先判断要不要用它
 
@@ -48,6 +49,12 @@ npm install ai-sse-kit
 > [`modelgo-console-web`](https://github.com/webkubor) 生产使用中——客服对话、模型体验、
 > 模型对比三条链路，替换掉原有 3 个本地文件共 886 行。
 > 变更记录见 [`CHANGELOG.md`](./CHANGELOG.md)。
+
+## 安装
+
+```bash
+npm install ai-sse-kit
+```
 
 ## 快速上手
 

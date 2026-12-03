@@ -1,10 +1,21 @@
-<p align="right">English | <a href="./README.md">中文</a></p>
+<h1 align="center">ai-sse-kit</h1>
 
-# ai-sse-kit
+<p align="center"><a href="README.md">简体中文</a> / <strong>English</strong></p>
 
-[![npm](https://img.shields.io/npm/v/ai-sse-kit)](https://www.npmjs.com/package/ai-sse-kit)
-[![license](https://img.shields.io/github/license/webkubor/ai-sse-kit)](./LICENSE)
-[![CI](https://github.com/webkubor/ai-sse-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/webkubor/ai-sse-kit/actions/workflows/ci.yml)
+<p align="center">AI streaming primitives for apps that own their own backend: SSE framing, protocol adapters, immutable message patching, cancellation lifecycle. Framework-agnostic, with thin React and Vue bindings.</p>
+
+<p align="center">
+  <a href="https://www.npmjs.com/package/ai-sse-kit"><img alt="npm version" src="https://img.shields.io/npm/v/ai-sse-kit?style=flat"></a>
+  <a href="https://www.npmjs.com/package/ai-sse-kit"><img alt="npm downloads" src="https://img.shields.io/npm/dm/ai-sse-kit?style=flat"></a>
+  <a href="https://github.com/webkubor/ai-sse-kit/actions/workflows/ci.yml?query=branch%3Amain"><img alt="CI status on main" src="https://img.shields.io/github/actions/workflow/status/webkubor/ai-sse-kit/ci.yml?branch=main&style=flat&label=CI"></a>
+  <a href="LICENSE"><img alt="license" src="https://img.shields.io/github/license/webkubor/ai-sse-kit?style=flat"></a>
+</p>
+
+<p align="center">
+  <strong><a href="#install">Install</a></strong> · <a href="#quick-start">Quick start</a> · <a href="LICENSE">MIT License</a>
+</p>
+
+## What it does
 
 **AI streaming primitives for apps that own their own backend.** SSE framing, protocol
 adapters, immutable message patching, cancellation lifecycle — four things, framework-agnostic,
@@ -21,10 +32,6 @@ platform lock-in.
 > interface", no model selection, no routing. Just deterministic field mapping between two
 > JSON shapes — and anything that can't map is reported explicitly (`KNOWN_LOSSY`) rather
 > than silently dropped.
-
-```bash
-npm install ai-sse-kit
-```
 
 ## Is this the right package for you?
 
@@ -48,6 +55,12 @@ the repetitive fetch → frame → patch → cancel work.
 > [`modelgo-console-web`](https://github.com/webkubor) across three flows — support chat,
 > model playground, model comparison — replacing 886 lines across 3 local files.
 > See [`CHANGELOG.md`](./CHANGELOG.md).
+
+## Install
+
+```bash
+npm install ai-sse-kit
+```
 
 ## Quick start
 
