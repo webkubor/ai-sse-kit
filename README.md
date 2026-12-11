@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  <img src="https://cdn.jsdelivr.net/gh/webkubor/free-imgbed@main/ai-sse-kit/shot-streaming.webp" width="720" alt="两列各自流式：左列推理内容与正文分开输出，右列点了停止后安静收尾，不算错误">
+  <img src="https://cdn.jsdelivr.net/gh/webkubor/free-imgbed@main/projects/ai-sse-kit/shot-streaming.webp" width="720" alt="两列各自流式：左列推理内容与正文分开输出，右列点了停止后安静收尾，不算错误">
 </p>
 
 ## 它做什么

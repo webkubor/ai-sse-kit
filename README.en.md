@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  <img src="https://cdn.jsdelivr.net/gh/webkubor/free-imgbed@main/ai-sse-kit/shot-streaming.webp" width="720" alt="Two independent streams: reasoning and answer arrive separately on the left; the right stream was stopped and ends quietly, not as an error">
+  <img src="https://cdn.jsdelivr.net/gh/webkubor/free-imgbed@main/projects/ai-sse-kit/shot-streaming.webp" width="720" alt="Two independent streams: reasoning and answer arrive separately on the left; the right stream was stopped and ends quietly, not as an error">
 </p>
 
 ## What it does
