@@ -4,6 +4,13 @@ All notable changes to this project are documented here. Format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versioning follows
 [Semantic Versioning](https://semver.org/).
 
+## [0.5.0] - 2026-12-16
+
+### Added
+
+- **持久业务 SSE 订阅原语 `createEventSubscription`**：面向看板、审批流、实时任务推送等长连接场景，补足浏览器原生 `EventSource` 的三个缺口——自定义鉴权 Header（静态或动态 getter）、`Last-Event-ID` 游标自动续传（支持 `buildUrl(cursor)`）、`stallMs` 心跳防僵死检测（任何字节含 `: heartbeat` 都会重置计时）与指数退避重连状态机（`connecting | live | fallback`）。
+- **OpenAI Responses API 流式适配器 `createResponsesStream`**：支持 `/v1/responses` 的 `response.output_text.delta`、`response.reasoning_summary_text.delta` / `response.reasoning_text.delta`（走 `onReasoning`）、`response.completed` / `response.failed` 及自定义旁路事件（走 `onEvent`）。
+
 ## [0.4.0] - 2026-11-26
 
 ### Added

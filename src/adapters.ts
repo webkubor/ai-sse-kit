@@ -98,6 +98,73 @@ export async function* createAnthropicStream(opts: AdapterOptions): AsyncGenerat
   }
 }
 
+/** OpenAI Responses API bookkeeping events that carry no text/reasoning delta. */
+const RESPONSES_BOOKKEEPING_EVENTS = new Set([
+  'response.created',
+  'response.in_progress',
+  'response.output_item.added',
+  'response.output_item.done',
+  'response.content_part.added',
+  'response.content_part.done',
+  'response.output_text.done',
+  'response.reasoning_summary_part.added',
+  'response.reasoning_summary_part.done',
+  'response.reasoning_summary_text.done',
+  'response.reasoning_text.done',
+])
+
+/**
+ * OpenAI Responses API (`/v1/responses`) streaming protocol.
+ * Delta:      `response.output_text.delta` (`data.delta`).
+ * Reasoning:  `response.reasoning_summary_text.delta` / `response.reasoning_text.delta`
+ *             → routed to `opts.onReasoning`, not yielded.
+ * End:        `response.completed` / `response.incomplete` / `[DONE]`.
+ * Error:      `response.failed` / `error`.
+ * Custom non-Responses side-channel events route to `opts.onEvent`.
+ */
+export async function* createResponsesStream(opts: AdapterOptions): AsyncGenerator<string, void, unknown> {
+  for await (const ev of streamSSE(opts)) {
+    if (ev.data === '[DONE]') return
+
+    let parsed: {
+      type?: string
+      delta?: string
+      error?: { message?: string }
+      response?: { error?: { message?: string } }
+    } | null = null
+    try {
+      parsed = JSON.parse(ev.data) as {
+        type?: string
+        delta?: string
+        error?: { message?: string }
+        response?: { error?: { message?: string } }
+      }
+    } catch {
+      if (ev.event !== 'message' && !RESPONSES_BOOKKEEPING_EVENTS.has(ev.event)) {
+        opts.onEvent?.(ev)
+      }
+      continue
+    }
+
+    const kind = parsed?.type ?? ev.event
+    if (kind === 'response.completed' || kind === 'response.incomplete') return
+    if (kind === 'response.failed' || kind === 'error') {
+      const msg = parsed?.error?.message ?? parsed?.response?.error?.message ?? 'Responses stream error'
+      throw new Error(msg)
+    }
+    if (kind === 'response.output_text.delta') {
+      if (typeof parsed?.delta === 'string' && parsed.delta) yield parsed.delta
+      continue
+    }
+    if (kind === 'response.reasoning_summary_text.delta' || kind === 'response.reasoning_text.delta') {
+      if (typeof parsed?.delta === 'string' && parsed.delta) opts.onReasoning?.(parsed.delta)
+      continue
+    }
+    if (RESPONSES_BOOKKEEPING_EVENTS.has(kind)) continue
+    opts.onEvent?.(ev)
+  }
+}
+
 export interface CustomJSONStreamConfig {
   /** Field in each JSON frame that carries the frame's semantic type. */
   typeField: string

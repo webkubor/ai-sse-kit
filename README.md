@@ -24,6 +24,8 @@
 **给「后端在自己手里」的项目做 AI 流式接收。** SSE 分帧、协议适配、消息不可变 patch、
 取消生命周期——四件事，框架无关，React / Vue 各一个薄绑定。
 
+**v0.5 起新增**：持久业务 SSE 订阅（`createEventSubscription`，补足原生 `EventSource` 无法带 `Authorization` Header、无游标续传、无心跳防僵死的缺口）与 **OpenAI Responses API** 适配器（`createResponsesStream`）。
+
 **v0.4 起新增**：Anthropic ⇄ OpenAI 的**请求体/内容块双向转换**（`anthropicToOpenAI` /
 `openaiToAnthropic`），让「一个网关同时对接两家协议」不用每个项目各写一遍。
 
@@ -173,7 +175,9 @@ const { ok, lossy } = roundTripCheck(anthropicReq)
 |---|---|---|
 | `streamSSE` | `ai-sse-kit` | fetch + 分帧一步到位（最常用入口） |
 | `readSSE` | `ai-sse-kit` | 只分帧，response 自己 fetch（同一 URL 有时返 JSON 时用） |
+| `createEventSubscription` | `ai-sse-kit` | 持久业务 SSE 订阅：自定义 Header、`Last-Event-ID` 游标、心跳防僵死、退避重连 |
 | `createOpenAIStream` | `ai-sse-kit` | OpenAI `chat.completion.chunk` 协议 |
+| `createResponsesStream` | `ai-sse-kit` | OpenAI Responses API（`/v1/responses`）流式协议 |
 | `createAnthropicStream` | `ai-sse-kit` | Anthropic Messages API 流式协议 |
 | `createCustomJSONStream` | `ai-sse-kit` | 自定义 JSON-over-SSE，字段名可配 |
 | `createStreamingController` | `ai-sse-kit` | keyed `AbortController` 注册表，无框架依赖 |

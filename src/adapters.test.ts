@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { createAnthropicStream, createCustomJSONStream, createOpenAIStream } from './adapters'
+import { createAnthropicStream, createCustomJSONStream, createOpenAIStream, createResponsesStream } from './adapters'
 import { mockFetchOnce, sseResponse } from './test-utils'
 
 afterEach(() => {
@@ -221,5 +221,48 @@ describe('createCustomJSONStream', () => {
       // draining is enough
     }
     expect(events.map((e) => e.event)).toEqual(['card'])
+  })
+})
+
+describe('createResponsesStream', () => {
+  it('yields output_text deltas, routes reasoning & side-channel events, and stops on completed', async () => {
+    mockFetchOnce(
+      sseResponse([
+        `event: response.created\ndata: ${JSON.stringify({ type: 'response.created' })}\n\n`,
+        `event: response.reasoning_summary_text.delta\ndata: ${JSON.stringify({ type: 'response.reasoning_summary_text.delta', delta: 'plan...' })}\n\n`,
+        `event: card\ndata: ${JSON.stringify({ kind: 'meta' })}\n\n`,
+        `event: response.output_text.delta\ndata: ${JSON.stringify({ type: 'response.output_text.delta', delta: 'Hello ' })}\n\n`,
+        `event: response.output_text.delta\ndata: ${JSON.stringify({ type: 'response.output_text.delta', delta: 'world' })}\n\n`,
+        `event: response.completed\ndata: ${JSON.stringify({ type: 'response.completed' })}\n\n`,
+      ]),
+    )
+    const reasoning: string[] = []
+    const sideEvents: string[] = []
+    const deltas: string[] = []
+    for await (const d of createResponsesStream({
+      url: '/v1/responses',
+      body: { model: 'gpt-5', input: 'hi', stream: true },
+      onReasoning: (t) => reasoning.push(t),
+      onEvent: (ev) => sideEvents.push(ev.event),
+    })) {
+      deltas.push(d)
+    }
+    expect(deltas).toEqual(['Hello ', 'world'])
+    expect(reasoning).toEqual(['plan...'])
+    expect(sideEvents).toEqual(['card'])
+  })
+
+  it('throws on response.failed error event', async () => {
+    mockFetchOnce(
+      sseResponse([
+        `event: response.failed\ndata: ${JSON.stringify({ type: 'response.failed', response: { error: { message: 'rate limit' } } })}\n\n`,
+      ]),
+    )
+    const consume = async () => {
+      for await (const _ of createResponsesStream({ url: '/v1/responses', body: {} })) {
+        // drain
+      }
+    }
+    await expect(consume()).rejects.toThrow('rate limit')
   })
 })

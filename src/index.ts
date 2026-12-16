@@ -1,7 +1,10 @@
 export { streamSSE, readSSE, extractHTTPError, isAbortError, createStreamingController } from './transport'
 export type { SSEEvent, StreamSSEOptions, StreamingController } from './transport'
 
-export { createOpenAIStream, createAnthropicStream, createCustomJSONStream } from './adapters'
+export { createEventSubscription } from './subscription'
+export type { EventSubscription, EventSubscriptionOptions, EventSubscriptionState } from './subscription'
+
+export { createOpenAIStream, createAnthropicStream, createResponsesStream, createCustomJSONStream } from './adapters'
 export type { AdapterOptions, CustomJSONStreamConfig } from './adapters'
 
 export {

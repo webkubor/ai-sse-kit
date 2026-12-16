@@ -25,6 +25,8 @@
 adapters, immutable message patching, cancellation lifecycle — four things, framework-agnostic,
 with a thin React and Vue binding each.
 
+**New in v0.5**: persistent business SSE subscription (`createEventSubscription`, covering custom auth headers, `Last-Event-ID` cursor resume, `stallMs` heartbeat watchdog, and backoff reconnect where native `EventSource` falls short) plus OpenAI **Responses API** streaming (`createResponsesStream`).
+
 **New in v0.4**: bidirectional **request-body / content-block conversion between Anthropic
 and OpenAI** (`anthropicToOpenAI` / `openaiToAnthropic`), so a gateway that speaks both
 protocols doesn't have to re-implement the mapping per project.
